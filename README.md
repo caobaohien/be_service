@@ -25,7 +25,7 @@ be_service
 Thêm service mới = thêm module thư viện + 1 `@GrpcService` (gắn `interceptors = JwtServerInterceptor.class` nếu cần JWT).
 
 ## Yêu cầu
-- JDK 17 (`JAVA_HOME` phải trỏ JDK 17), PostgreSQL `localhost:5432` (mặc định user `postgres` / `cbh123`, đổi bằng `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`).
+- JDK 17 (`JAVA_HOME` phải trỏ JDK 17), PostgreSQL `localhost:5432` (đổi bằng `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`).
 - Khoá JWT: `java keys/GenKeys.java keys` (JDK 17) tạo `keys/private.pem` + `keys/public.pem` (lần đầu).
 
 ## Chạy
