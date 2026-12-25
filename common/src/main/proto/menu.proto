@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+package clt.menu;
+
+option java_multiple_files = true;
+option java_package = "com.clt.proto.menu";
+
+service MenuService {
+  // Whole active menu tree as a flat list ordered depth-first; `level` = depth (1 = root).
+  rpc GetMenuTree(google.protobuf.Empty) returns (MenuListReply);
+}
+
+message MenuListReply {
+  repeated MenuItem menus = 1;
+}
+
+message MenuItem {
+  int32 id = 1;
+  optional int32 parent_id = 2;
+  string name = 3;
+  string path = 4;        // empty for group nodes
+  string component = 5;   // key of the FE page component, empty for group nodes
+  int32 level = 6;
+  repeated MenuButton buttons = 7;
+}
+
+message MenuButton {
+  string code = 1;
+  string label = 2;
+  string variant = 3;
+}

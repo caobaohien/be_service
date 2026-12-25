@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+package clt.identity;
+
+option java_multiple_files = true;
+option java_package = "com.clt.proto.identity";
+
+service IdentityService {
+  rpc Register(RegisterRequest) returns (UserInfo);
+  rpc Login(LoginRequest) returns (AuthReply);
+  rpc Refresh(RefreshRequest) returns (AuthReply);
+  rpc Logout(LogoutRequest) returns (google.protobuf.Empty);
+}
+
+message RegisterRequest {
+  string email = 1;
+  string password = 2;
+  string first_name = 3;
+  string last_name = 4;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+  bool remember_me = 3;
+  string device_info = 4;
+}
+
+message RefreshRequest { string refresh_token = 1; }
+message LogoutRequest  { string refresh_token = 1; }
+
+message UserInfo {
+  string id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  string created_at = 4;  // ISO-8601
+}
+
+message AuthReply {
+  string access_token = 1;
+  int64 access_expires_in = 2;   // seconds
+  string refresh_token = 3;      // empty when remember_me = false
+  int64 refresh_expires_in = 4;  // seconds, 0 when no refresh token
+  UserInfo user = 5;
+}
